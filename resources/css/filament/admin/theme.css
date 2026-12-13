@@ -1,0 +1,821 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/components/**/*';
+
+/*
+ * Buku KIA theme: rose cover, paper pages, KMS growth bands.
+ * See DESIGN.md for the concept card and the role of every token.
+ */
+@theme {
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+    --kia-ground: #fbf8f9;
+    --kia-ink: #24161c;
+    --kia-muted: #6e5b63;
+    --kia-line: #ebdde2;
+    --kia-rose: #be185d;
+    --kia-cover: #8a1043;
+    --kia-green: #2f855a;
+    --kia-amber: #b7791f;
+    --kia-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --kia-radius: 16px;
+}
+
+.dark {
+    --kia-ground: #160d11;
+    --kia-ink: #f6eef1;
+    --kia-muted: #c2aeb6;
+    --kia-line: #3a2830;
+}
+
+/* ---------- Base ---------- */
+html.fi {
+    font-feature-settings: 'ss01', 'cv11';
+}
+
+.fi-body {
+    background: var(--kia-ground);
+    color: var(--kia-ink);
+}
+
+::selection {
+    background: color-mix(in oklab, var(--kia-rose) 22%, transparent);
+}
+
+:where(.fi-ta-text, .fi-wi-stats-overview-stat-value, .fi-in-text, td) {
+    font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+    outline-color: var(--kia-rose);
+}
+
+/* ---------- Topbar & sidebar ---------- */
+.fi-topbar > nav,
+.fi-topbar {
+    background: color-mix(in oklab, var(--kia-ground) 88%, transparent);
+    backdrop-filter: saturate(1.2) blur(10px);
+    box-shadow: none;
+    border-bottom: 1px solid var(--kia-line);
+}
+
+.fi-sidebar-header {
+    background: transparent;
+    box-shadow: none;
+    border-bottom: 1px solid var(--kia-line);
+}
+
+.fi-sidebar.fi-sidebar-open {
+    background: var(--kia-ground);
+}
+
+@media (min-width: 1024px) {
+    .fi-sidebar {
+        border-inline-end: 1px solid var(--kia-line);
+    }
+}
+
+.fi-sidebar-group-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--kia-muted);
+    font-weight: 650;
+}
+
+.fi-sidebar-item-btn {
+    position: relative;
+    border-radius: 10px;
+    transition:
+        background-color 160ms var(--kia-ease),
+        color 160ms var(--kia-ease);
+}
+
+.fi-sidebar-item-btn .fi-icon {
+    transition: transform 160ms var(--kia-ease);
+}
+
+.fi-sidebar-item-btn:hover .fi-icon {
+    transform: translateY(-1px);
+}
+
+/* Active item: a rose bar grows from the baseline (motion verb "tumbuh"). */
+.fi-sidebar-item-btn::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -10px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--kia-rose);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 280ms var(--kia-ease);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: color-mix(in oklab, var(--kia-rose) 9%, transparent);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn::before {
+    transform: scaleY(1);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label {
+    color: var(--kia-rose);
+    font-weight: 650;
+}
+
+.dark .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label {
+    color: #f9a8d4;
+}
+
+/* ---------- Page header ---------- */
+.fi-header-heading {
+    letter-spacing: -0.025em;
+    font-weight: 700;
+}
+
+/* ---------- Surfaces: hairlines over shadows ---------- */
+.fi-section:not(.fi-section-not-contained),
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat,
+.fi-wi-chart .fi-section,
+.fi-fo-repeater-item,
+.fi-in-entry-wrp {
+    border-radius: var(--kia-radius);
+}
+
+.fi-section:not(.fi-section-not-contained),
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat {
+    box-shadow: none;
+    --tw-ring-color: var(--kia-line);
+    border: 0;
+}
+
+.fi-section-header-heading {
+    letter-spacing: -0.01em;
+    font-weight: 650;
+}
+
+/* ---------- Buttons: fill grows up from the baseline ---------- */
+.fi-btn {
+    border-radius: 10px;
+    transition:
+        transform 160ms var(--kia-ease),
+        background-color 160ms var(--kia-ease),
+        box-shadow 160ms var(--kia-ease);
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--kia-cover);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 280ms var(--kia-ease);
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined):hover::after,
+.fi-btn.fi-color-primary:not(.fi-outlined):focus-visible::after {
+    transform: scaleY(1);
+}
+
+.fi-btn:hover {
+    transform: translateY(-1px);
+}
+
+.fi-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ---------- Inputs ---------- */
+.fi-input-wrp {
+    border-radius: 10px;
+}
+
+/* ---------- Tables ---------- */
+.fi-ta-header-cell {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--kia-muted);
+}
+
+.fi-ta-row {
+    transition: background-color 160ms var(--kia-ease);
+}
+
+/* ---------- Badges ---------- */
+.fi-badge {
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+/* ---------- Stats: number first, label second ---------- */
+.fi-wi-stats-overview-stat {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 280ms var(--kia-ease),
+        box-shadow 280ms var(--kia-ease);
+}
+
+.fi-wi-stats-overview-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -18px rgb(138 16 67 / 0.45);
+}
+
+.fi-wi-stats-overview-stat-value {
+    letter-spacing: -0.03em;
+    font-weight: 750;
+}
+
+.fi-wi-stats-overview-stat-label {
+    font-weight: 550;
+    color: var(--kia-muted);
+}
+
+/* ==========================================================
+ * LOGIN: Buku KIA cover (left) + paper form (right)
+ * ========================================================== */
+.fi-simple-layout:has(> .kia-cover) {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100dvh;
+    background: var(--kia-ground);
+}
+
+@media (min-width: 1024px) {
+    .fi-simple-layout:has(> .kia-cover) {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+}
+
+.fi-simple-layout:has(> .kia-cover) .fi-simple-main {
+    margin: 0;
+    box-shadow: none;
+    --tw-ring-color: transparent;
+    background: transparent;
+    padding: 2.5rem 1.5rem 3rem;
+}
+
+@media (min-width: 640px) {
+    .fi-simple-layout:has(> .kia-cover) .fi-simple-main {
+        padding: 3rem;
+    }
+}
+
+.fi-simple-layout:has(> .kia-cover) .fi-simple-header-heading {
+    font-size: 1.75rem;
+    letter-spacing: -0.03em;
+    font-weight: 750;
+}
+
+.kia-cover {
+    position: relative;
+    overflow: hidden;
+    color: #fff4f8;
+    background:
+        radial-gradient(120% 90% at 0% 0%, #c42a6b 0%, transparent 55%),
+        linear-gradient(160deg, var(--kia-rose) 0%, var(--kia-cover) 70%, #5e0a2d 100%);
+    padding: 1.75rem 1.5rem 9.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 15rem;
+}
+
+@media (min-width: 1024px) {
+    .kia-cover {
+        min-height: 100dvh;
+        padding: 3rem 3.5rem;
+    }
+}
+
+/* Paper grain: two fine stitched lines like the handbook's spine. */
+.kia-cover::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 22px;
+    width: 1px;
+    background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.35) 50%, transparent 50%);
+    background-size: 1px 10px;
+}
+
+.kia-cover-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.kia-cover-mark {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+
+.kia-cover-title {
+    position: relative;
+    z-index: 2;
+    max-width: 14ch;
+    font-size: clamp(2.25rem, 1.2rem + 3.6vw, 4.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 780;
+    text-wrap: balance;
+    margin-inline-start: -0.04em;
+}
+
+.kia-cover-lede {
+    position: relative;
+    z-index: 2;
+    margin-top: 1rem;
+    max-width: 38ch;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: rgb(255 240 246 / 0.9);
+    text-shadow: 0 1px 12px rgb(94 10 45 / 0.55);
+}
+
+.kia-cover-foot {
+    position: relative;
+    z-index: 2;
+    display: none;
+    font-size: 0.8125rem;
+    color: rgb(255 240 246 / 0.8);
+    line-height: 1.5;
+}
+
+@media (min-width: 1024px) {
+    .kia-cover-foot {
+        display: block;
+    }
+}
+
+/* KMS growth bands */
+.kia-kms {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    width: 100%;
+    height: 46%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.kia-kms .band {
+    transform-box: fill-box;
+    animation: kia-drift 14s var(--kia-ease) infinite alternate;
+}
+
+.kia-kms .band-2 {
+    animation-duration: 17s;
+    animation-delay: -4s;
+}
+
+.kia-kms .curve {
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+    animation: kia-draw 1.6s var(--kia-ease) 0.25s forwards;
+}
+
+.kia-kms .curve-2 {
+    animation-delay: 0.45s;
+}
+
+.kia-kms .dot {
+    opacity: 0;
+    animation: kia-pop 0.5s var(--kia-ease) 1.6s forwards;
+}
+
+@keyframes kia-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes kia-drift {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes kia-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.fi-simple-layout:has(> .kia-cover) .fi-simple-main-ctn {
+    position: relative;
+}
+
+/* Field intro: the form settles in from below. */
+.fi-simple-layout:has(> .kia-cover) .fi-simple-page-content {
+    animation: kia-rise 0.7s var(--kia-ease) both 0.15s;
+}
+
+@keyframes kia-rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ==========================================================
+ * DASHBOARD greeting band
+ * ========================================================== */
+.kia-hello {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--kia-radius);
+    color: #fff4f8;
+    background:
+        radial-gradient(90% 140% at 0% 0%, #c42a6b 0%, transparent 60%),
+        linear-gradient(120deg, var(--kia-rose), var(--kia-cover));
+    padding: 1.5rem 1.5rem 1.75rem;
+}
+
+@media (min-width: 768px) {
+    .kia-hello {
+        padding: 2rem 2.25rem;
+    }
+}
+
+.kia-hello-date {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: rgb(255 240 246 / 0.85);
+}
+
+.kia-hello-title {
+    margin-top: 0.25rem;
+    font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 760;
+    text-wrap: balance;
+}
+
+.kia-hello-text {
+    margin-top: 0.6rem;
+    max-width: 62ch;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: rgb(255 240 246 / 0.9);
+}
+
+.kia-hello-text strong {
+    color: #fff;
+    font-weight: 700;
+}
+
+.kia-hello .kia-kms {
+    height: 100%;
+    opacity: 0.55;
+}
+
+.kia-hello-actions {
+    position: relative;
+    z-index: 2;
+    margin-top: 1.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.kia-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    color: #fff;
+    background: rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+    transition:
+        background-color 160ms var(--kia-ease),
+        transform 160ms var(--kia-ease),
+        color 160ms var(--kia-ease);
+}
+
+.kia-chip:hover,
+.kia-chip:focus-visible {
+    background: #fff;
+    color: var(--kia-cover);
+    transform: translateY(-1px);
+}
+
+.kia-chip:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ---------- Alert lists (dashboard notifications) ---------- */
+.kia-alerts {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.kia-alert-card {
+    border-radius: var(--kia-radius);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--kia-line);
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.dark .kia-alert-card {
+    background: rgb(255 255 255 / 0.04);
+}
+
+.kia-alert-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 650;
+    font-size: 0.9rem;
+}
+
+.kia-alert-count {
+    margin-inline-start: auto;
+    min-width: 1.6rem;
+    padding: 0 0.45rem;
+    border-radius: 999px;
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.kia-alert-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.kia-alert-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    border-top: 1px dashed var(--kia-line);
+    font-size: 0.8125rem;
+    border-radius: 6px;
+    transition: background-color 160ms var(--kia-ease);
+}
+
+a.kia-alert-row:hover,
+a.kia-alert-row:focus-visible {
+    background: color-mix(in oklab, var(--kia-rose) 6%, transparent);
+}
+
+.kia-alert-row .who {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.kia-alert-row .when {
+    flex-shrink: 0;
+    color: var(--kia-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.kia-empty {
+    font-size: 0.8125rem;
+    color: var(--kia-muted);
+    padding: 0.5rem 0;
+}
+
+/* ---------- Calendar page ---------- */
+.kia-cal {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-radius: var(--kia-radius);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--kia-line);
+    background: var(--kia-line);
+    gap: 1px;
+}
+
+.kia-cal-head {
+    background: var(--kia-ground);
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 650;
+    color: var(--kia-muted);
+    text-align: center;
+}
+
+.kia-cal-day {
+    background: #fff;
+    min-height: 7rem;
+    padding: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.dark .kia-cal-day,
+.dark .kia-cal-head {
+    background: #1d1318;
+}
+
+.kia-cal-day.is-out {
+    background: color-mix(in oklab, var(--kia-ground) 70%, #fff);
+    color: var(--kia-muted);
+}
+
+.kia-cal-day.is-today .kia-cal-num {
+    background: var(--kia-rose);
+    color: #fff;
+}
+
+.kia-cal-num {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+}
+
+.kia-cal-ev {
+    display: block;
+    font-size: 0.7rem;
+    line-height: 1.3;
+    padding: 0.2rem 0.35rem;
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--kia-rose) 9%, transparent);
+    color: var(--kia-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-inline-start: 3px solid var(--kia-rose);
+    transition: transform 160ms var(--kia-ease);
+}
+
+.kia-cal-ev:hover,
+.kia-cal-ev:focus-visible {
+    transform: translateX(2px);
+}
+
+.kia-cal-ev.is-waiting { border-color: var(--kia-amber); }
+.kia-cal-ev.is-completed { border-color: var(--kia-green); opacity: 0.75; }
+.kia-cal-ev.is-cancelled { border-color: #9ca3af; text-decoration: line-through; opacity: 0.6; }
+.kia-cal-ev.is-in_progress { border-color: #0284c7; }
+
+@media (max-width: 767px) {
+    .kia-cal { grid-template-columns: 1fr; }
+    .kia-cal-head { display: none; }
+    .kia-cal-day { min-height: 0; }
+    .kia-cal-day.is-out { display: none; }
+}
+
+/* ---------- Medical record timeline ---------- */
+.kia-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-inline-start: 1.25rem;
+}
+
+.kia-timeline::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.35rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--kia-line);
+    border-radius: 2px;
+}
+
+.kia-tl-item {
+    position: relative;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--kia-line);
+    padding: 0.75rem 1rem;
+}
+
+.dark .kia-tl-item {
+    background: rgb(255 255 255 / 0.04);
+}
+
+.kia-tl-item::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -1.13rem;
+    top: 1rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--tl, var(--kia-rose));
+    box-shadow: 0 0 0 3px var(--kia-ground);
+}
+
+.kia-tl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--kia-muted);
+}
+
+.kia-tl-type {
+    font-weight: 700;
+    color: var(--tl, var(--kia-rose));
+}
+
+.kia-tl-title {
+    margin-top: 0.15rem;
+    font-weight: 650;
+    font-size: 0.9rem;
+}
+
+.kia-tl-body {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--kia-muted);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .kia-kms .band,
+    .kia-kms .curve,
+    .kia-kms .dot,
+    .fi-simple-layout:has(> .kia-cover) .fi-simple-page-content {
+        animation: none !important;
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+
+    .fi-btn,
+    .fi-btn::after,
+    .fi-sidebar-item-btn::before,
+    .fi-wi-stats-overview-stat,
+    .kia-chip {
+        transition: none !important;
+    }
+
+    .fi-btn:hover,
+    .fi-wi-stats-overview-stat:hover {
+        transform: none;
+    }
+}
